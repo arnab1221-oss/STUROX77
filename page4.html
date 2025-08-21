@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 4 - Payment</title>
+  <script>
+    function showOptions() {
+      let mode = document.querySelector('input[name="payment"]:checked').value;
+      document.getElementById("online").style.display = (mode === "online") ? "block" : "none";
+    }
+    function validateForm() {
+      let mode = document.querySelector('input[name="payment"]:checked').value;
+      if (mode === "online") {
+        let receipt = document.getElementById("receipt").value;
+        if (!receipt) {
+          alert("Please upload payment receipt before continuing.");
+          return false;
+        }
+      }
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h2>Select Payment Option</h2>
+  <form action="thankyou.html" method="get" onsubmit="return validateForm()">
+    <input type="radio" name="payment" value="cod" onclick="showOptions()" required> Cash on Delivery<br>
+    <input type="radio" name="payment" value="online" onclick="showOptions()"> Online Payment<br><br>
+
+    <div id="online" style="display:none;">
+      <p>Scan the QR Code to Pay:</p>
+      <img src="qr.jpeg" alt="QR Code" width="200"><br>
+      <a href="upi://pay?pa=8972548589@ibl&pn=STUROX PRINTING&am=0" target="_blank">Pay via UPI</a><br><br>
+      Upload Payment Receipt: <input type="file" id="receipt" name="receipt"><br><br>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

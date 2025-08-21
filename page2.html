@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 2 - Upload Files</title>
+  <script>
+    function calculatePrice() {
+      let bw = document.getElementById('bw').value || 0;
+      let color = document.getElementById('color').value || 0;
+      let total = (bw * 1) + (color * 3);
+      document.getElementById('total').innerText = "Total Price: ₹" + total;
+    }
+  </script>
+</head>
+<body>
+  <h2>Upload Files for Printing</h2>
+  <form action="page3.html" method="get" enctype="multipart/form-data">
+    Upload Files: <input type="file" name="files" multiple required><br><br>
+    B&W Pages: <input type="number" id="bw" name="bw" onchange="calculatePrice()" required><br><br>
+    Colour Pages: <input type="number" id="color" name="color" onchange="calculatePrice()" required><br><br>
+    <p id="total">Total Price: ₹0</p>
+    <input type="checkbox" required> I confirm to Submit the Files<br><br>
+    <button type="submit">Next</button>
+  </form>
+</body>
+</html>
